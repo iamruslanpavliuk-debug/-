@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тренинг по дропшиппингу</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+        header {
+            background: linear-gradient(135deg, #ff9900, #ff5e62);
+            color: white;
+            padding: 50px 20px;
+            text-align: center;
+        }
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        header p {
+            font-size: 1.2rem;
+        }
+        section {
+            padding: 40px 20px;
+            max-width: 900px;
+            margin: auto;
+            background: white;
+            margin-bottom: 20px;
+            border-radius: 10px;
+        }
+        h2 {
+            color: #ff5e62;
+            margin-bottom: 20px;
+        }
+        .advantages {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        .advantage {
+            background: #fff0e6;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: bold;
+        }
+        .cta {
+            background: #ff5e62;
+            color: white;
+            text-align: center;
+            padding: 30px;
+            border-radius: 10px;
+        }
+        .cta a {
+            display: inline-block;
+            background: white;
+            color: #ff5e62;
+            text-decoration: none;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .cta a:hover {
+            background: #ffe6e6;
+        }
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        input, textarea {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        input[type="submit"] {
+            background: #ff5e62;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 1.1rem;
+        }
+        input[type="submit"]:hover {
+            background: #ff7f7f;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Тренинг по дропшиппингу</h1>
+    <p>Научись зарабатывать от 100 000 ₽ в месяц, продавая товары без склада и закупок</p>
+</header>
+
+<section>
+    <h2>Обо мне</h2>
+    <p>Меня зовут Руслан. За 3 года я построил успешный дропшиппинг-бизнес с оборотом более 10 млн ₽. Теперь я хочу помочь тебе повторить мой путь.</p>
+</section>
+
+<section>
+    <h2>Почему этот тренинг?</h2>
+    <div class="advantages">
+        <div class="advantage">Пошаговая инструкция</div>
+        <div class="advantage">Готовые шаблоны магазинов</div>
+        <div class="advantage">Поддержка 24/7</div>
+    </div>
+</section>
+
+<section>
+    <h2>Программа</h2>
+    <ul>
+        <li>День 1: Основы дропшиппинга</li>
+        <li>День 2: Поиск и проверка товаров</li>
+        <li>День 3: Создание интернет-магазина</li>
+        <li>День 4: Настройка рекламы</li>
+        <li>День 5: Масштабирование</li>
+    </ul>
+</section>
+
+<section>
+    <h2>Отзывы учеников</h2>
+    <blockquote>"После тренинга я вышла на 150 000 ₽ в месяц! Спасибо!" — Мария</blockquote>
+    <blockquote>"Отличная подача и много практики. Рекомендую." — Алексей</blockquote>
+</section>
+
+<section class="cta">
+    <h2>Стоимость тренинга — 9 900 ₽</h2>
+    <p>Начни зарабатывать уже через неделю!</p>
+    <a href="https://t.me/ruslanpn2001" target="_blank">Купить сейчас</a>
+</section>
+
+<section>
+    <h2>Оставить заявку</h2>
+    <form id="contactForm">
+        <input type="text" id="name" placeholder="Ваше имя" required>
+        <input type="email" id="email" placeholder="Ваш email" required>
+        <textarea id="message" placeholder="Ваш вопрос"></textarea>
+        <input type="submit" value="Отправить">
+    </form>
+    <p style="font-size: 0.9em; color: gray;">После отправки формы мы свяжемся с вами в Telegram.</p>
+</section>
+
+<script>
+    const TOKEN = "ТОКЕН_БОТА"; // вставь свой токен
+    const CHAT_ID = "CHAT_ID";  // вставь свой chat_id
+    const URI_API = `https://api.telegram.org/bot${TOKEN}/sendMessage`;
+
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        let message = `<b>Новая заявка с сайта</b>\n`;
+        message += `<b>Имя:</b> ${document.getElementById('name').value}\n`;
+        message += `<b>Email:</b> ${document.getElementById('email').value}\n`;
+        message += `<b>Сообщение:</b> ${document.getElementById('message').value}`;
+
+        fetch(URI_API, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'charset': 'UTF-8' },
+            body: JSON.stringify({
+                chat_id: CHAT_ID,
+                parse_mode: 'html',
+                text: message
+            })
+        })
+        .then(() => alert('Заявка отправлена! Мы свяжемся с вами в Telegram.'))
+        .catch(() => alert('Ошибка отправки. Попробуйте ещё раз.'));
+    });
+</script>
+
+</body>
+</html>
